@@ -3,6 +3,6 @@ pandas
 seaborn
 matplotlib
 numpy
-scikit-learn==1.6.1
+scikit-learn
 Pillow
 plotly
