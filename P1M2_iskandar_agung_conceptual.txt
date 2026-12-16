@@ -1,0 +1,39 @@
+# **1. Jelaskan latar belakang adanya bagging dan cara kerja bagging !**
+
+**Latar belakangnya adalah untuk meningkatkan performansi model, dengan cara melatih berbagai model secara independent pada bootstrap samples, lalu mengagregasi hasil prediksi semua model berdasarkan 'voting' atau 'averaging'.**
+
+Apa itu bootstrap sample ?
+
+Bootstrap sample adalah sample yang diambil dengan cara mengambil suatu sample dari populasi, dimana hal tersebut dilakukan berulang kali, dan data yang sudah muncul di suatu sample, bisa muncul lagi di sample berikutnya.
+
+Mengapa hal tersebut bagus untuk model ? 
+
+Karena dengan cara tersebut, model bisa mempelajari informasi dari data secara lebih efektif dan konsisten (karena model terekspos ke banyak kombinasi sample), sehingga mengurangi kemungkinan overfit.
+
+Setelah semua model berlatih dengan bootstrap samples, hasilnya prediksinya diagregasi dengan voting atau averaging, sehingga hasilnya lebih akurat.
+
+source : https://medium.com/analytics-vidhya/what-is-bootstrap-sampling-in-statistics-and-machine-learning-4bb510fa4a8c
+
+https://www.datacamp.com/tutorial/what-bagging-in-machine-learning-a-guide-with-examples?utm_cid=19589720824&utm_aid=157156376071&utm_campaign=230119_1-ps-other~dsa-tofu~all_2-b2c_3-apac_4-prc_5-na_6-na_7-le_8-pdsh-go_9-nb-e_10-na_11-na&utm_loc=9228377-&utm_mtd=-c&utm_kw=&utm_source=google&utm_medium=paid_search&utm_content=ps-other~apac-en~dsa~tofu~tutorial~machine-learning&gad_source=1&gad_campaignid=19589720824&gbraid=0AAAAADQ9WsGHvW77QVBIuuygiKGm6enUE&gclid=CjwKCAiA54PZBhAqEiwAqaOYd3u_Rxkzsd7rJjV9hH1qFNrOk3WjDW8SGNAy8N7wKxoGH5a649xDxBoCYT8QAvD_BwE
+
+# **2. Jelaskan perbedaan cara kerja algoritma Random Forest dengan algoritma boosting yang Anda pilih !**
+
+Algoritma random forest (RF) identik dengan konsep bagging yang telah saya jelaskan di pertanyaan nomor 1, jadi model RF membangun banyak model Decision Trees (DT) yang dilatih dengan bootstrap samples, lalu voting atau averaging hasil prediksi tiap model DT.
+
+Algoritma XGBoost mirip dengan RF, tapi evaluasinya dilakukan bukan di akhir, namun setiap kali pohon DT dibuat, dilakukan evaluasi untuk mengkoreksi error dari DT sebelumnya (sequential).
+
+source : https://www.geeksforgeeks.org/machine-learning/difference-between-random-forest-vs-xgboost/
+
+# **3. Jelaskan apa yang dimaksud dengan Cross Validation !**
+
+Cross Validation (CV) adalah teknik teknik yang digunakan untuk mengecek seberapa baik performa model (Machine Learning) pada kombinasi data yang bervariasi (mirip konsep bootstrap sample), sehingga performa model bisa dievaluasi secara lebih konsisten dan akurat.
+
+Cara kerja CV : 
+
+1. Split dataset ke dalam beberapa bagian (kombinasi data samplenya berbeda beda)
+
+2. Melatih model pada beberapa bagian dataset, dan tes pada sisa datanya
+
+3. Mengulangi proses tersebut berkali kali pada kombinasi data sample yang bervariasi
+
+4. Melakukan averaging pada setiap hasil latihan dan tes

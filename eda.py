@@ -6,11 +6,11 @@ import plotly.express as px
 from PIL import Image
 
 def run():
-    st.title('PREDIKSI POTENSI PENYAKIT JANTUNG')
+    st.title('Data pasien dengan kriteria tertentu, beserta diagnosis (suffer_or_not)')
 
     # tambahkan gambar
     img=Image.open('jantung.jpg')
-    st.image(img,caption= 'penyakit jantung perlu diwaspadai sejak dini')
+    st.image(img,caption= 'penyakit jantung perlu dideteksi sejak dini')
 
     # load data
     data = pd.read_csv('Heart_disease_statlog.csv')
@@ -28,28 +28,26 @@ def run():
                             "ca":"major_vessel_nom",
                             "thal":"blood_disorder_nom",
                             "target":"suffer_or_not"})
-
+    
+    st.write('suffer_or_not = 1 (potensi mengidap penyakit jantung), = 0 (tidak berpotensi)')
     st.dataframe(data)
 
-    # plot attacking workrate pake barchart
-    # st.write('## Plot Attacking Work Rate')
-    st.write('## Plot Korelasi Fitur Numerikal Terhadap Target')
+    # membuat chart kekuatan korelasi fitur numerikal terhadap target (suffer_or_not)
+    st.write('## Kekuatan Korelasi Fitur Numerikal Terhadap Target (rho)')
     fig=plt.figure(figsize=(10,5))
-    # sns.countplot(x='AttackingWorkRate', data=data)
     sns.heatmap(data[["blood_pressure","cholesterol","max_heart_rate","st_depression","suffer_or_not"]].corr(method="spearman"),annot=True)
     st.pyplot(fig)
 
     #  membuat chart berdasarkan opsi user
-    st.write('### Histogram berdasarkan input user')
-    # options = st.selectbox('Pilih kolom untuk histogram: ', options=('Age','Overall'))
-    options = st.selectbox('Pilih kolom untuk histogram: ', options=('cholesterol','suffer_or_not'))
+    st.write('### Histogram distribusi data')
+    options = st.selectbox('Pilih kolom untuk histogram: ', options=('blood_pressure','max_heart_rate','cholesterol','suffer_or_not'))
     fig = plt.figure(figsize=(10,5))
     sns.histplot(data[options],bins=20,kde=True)
     st.pyplot(fig)
     
-    # pake plotly
-    st.write('## Scatter Plot dengan plotly')
-    fig=px.scatter(data, x = 'age',y='suffer_or_not', hover_data=['sex','age'])
+    # membuat scatterplot perbandingan umur dengan tekanan darah
+    st.write('## Perbandingan umur dengan tekanan darah')
+    fig=px.scatter(data, x = 'age',y='blood_pressure', hover_data=['sex','suffer_or_not'])
     st.plotly_chart(fig)
 
 

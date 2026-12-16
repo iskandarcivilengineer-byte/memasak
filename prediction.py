@@ -4,13 +4,12 @@ import numpy as np
 import pickle
 
 # Load all files
-'''# Prediksi potensi penyakit jantung'''
 
 with open('model_xgb.pkl', 'rb') as file_1:
   model_xgb = pickle.load(file_1)
 
-
 def run():
+    st.write('Input kondisi anda untuk memprediksi apakah mengidap penyakit jantung (sebagai diagnosis awal)')
     with st.form('KRITERIA PASIEN'):
       age = st.number_input('Umur: ', min_value = 0, max_value = 120, value = 50)
       sex = st.selectbox('Sex (0:female, 1: male): ', (0, 1))
