@@ -6,8 +6,8 @@ import pickle
 # Load all files
 '''# Prediksi potensi penyakit jantung'''
 
-with open('model_dt.pkl', 'rb') as file_1:
-  model_dt = pickle.load(file_1)
+with open('model_xgb.pkl', 'rb') as file_1:
+  model_xgb = pickle.load(file_1)
 
 
 def run():
@@ -51,9 +51,9 @@ def run():
 
     if submit:
 
-        # Predict using Linear Regression
-        y_pred_inf = model_dt.predict(data_inf)
-
+        '''merubah threshold menjadi 0.20, lalu melakukan predict probability, jika hasilnya melewati threshold, value positif (1)'''
+        # note: threshold terbaik didapat dari trial and error
+        y_pred_inf = (model_xgb.predict_proba(data_inf)[:,1] >= 0.20).astype(int)
         st.write('## Suffer from heart disease (0: no, 1: yes), RESULT: ', str(int(y_pred_inf[0])))
 
 
